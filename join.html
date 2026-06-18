@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>다이어트 메이트 · 방 초대</title>
+    <style>
+      :root { color-scheme: light dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+        background: #f7e6ac;
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        color: #14181f; padding: 24px;
+      }
+      .card {
+        background: #fff; border-radius: 24px; padding: 36px 26px; max-width: 380px; width: 100%;
+        text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.12);
+      }
+      .emoji { font-size: 52px; }
+      h1 { font-size: 22px; margin: 14px 0 6px; }
+      p { color: #4b5563; font-size: 15px; line-height: 1.6; margin: 6px 0; }
+      .code-box {
+        margin: 22px 0; padding: 16px; border-radius: 16px; background: #f4f6fa; color: #667085; font-size: 13px;
+      }
+      .code-box b { display: block; margin-top: 6px; font-size: 30px; letter-spacing: 3px; color: #14181f; }
+      .btn {
+        display: block; margin: 18px 0 8px; padding: 16px; border-radius: 16px;
+        background: #4ade80; color: #0b3d1f; font-weight: 800; font-size: 17px; text-decoration: none;
+      }
+      .hint { font-size: 13px; color: #9aa3af; margin-top: 16px; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="emoji">🔥</div>
+      <h1>다이어트 메이트 초대</h1>
+      <p>친구가 다이어트 방에 초대했어요!</p>
+      <div class="code-box">방 초대 코드<b id="code">—</b></div>
+      <a id="openBtn" class="btn" href="#">앱에서 참가하기</a>
+      <p class="hint">
+        버튼을 눌러도 안 열리면, <b>다이어트 메이트</b> 앱을 열고<br />
+        “코드로 참가하기”에 위 코드를 입력하세요.
+      </p>
+    </div>
+    <script>
+      var code = (new URLSearchParams(location.search).get("code") || "").toUpperCase();
+      document.getElementById("code").textContent = code || "코드 없음";
+      var deep = "dietmate://join?code=" + encodeURIComponent(code);
+      document.getElementById("openBtn").setAttribute("href", deep);
+      if (code) setTimeout(function () { location.href = deep; }, 400);
+    </script>
+  </body>
+</html>
